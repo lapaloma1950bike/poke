@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "plan_id": "rutas-cli",
-  "revision": 3,
+  "revision": 5,
   "title": "CLI args --png-dir/--output-dir/--dry-run en generate_cards.py",
   "tasks": [
     {
@@ -16,22 +16,22 @@
       "id": "docs-nota",
       "title": "Nota de documentación de los tres argumentos y sus defaults en README.md",
       "status": "completed",
-      "note": "README.md nuevo (no existia README ni doc previa del script): tabla con los 3 argumentos y sus defaults exactos."
+      "note": "README.md nuevo (no existia README ni doc previa del script): tabla con los 3 argumentos y sus defaults exactos. Reinstale? no: proyecto stdlib-only, sin entorno que instalar (pytest del sistema, sin tests en el repo)."
     },
     {
       "id": "verificar-commit",
       "title": "Verificar salida idéntica a la original + dry-run sin escrituras y commit",
       "status": "completed",
-      "note": "diff -r vacio contra la salida del script de HEAD (52 SVGs, md5 igual); --dry-run no crea el directorio de salida; commit 7e4fef78e en e2e28/rutas-cli-b1."
+      "note": "diff -r vacio contra la salida del script de HEAD (52 SVGs, md5 igual); --dry-run no crea el directorio de salida; verify call_shadu3yn: py_compile exit 0 y --dry-run exit 0 (52 lineas + resumen); pytest: no tests ran (exit 5, el repo no tiene tests de Python). Commit 7e4fef78e en e2e28/rutas-cli-b1."
     },
     {
       "id": "push-rama",
       "title": "Push de e2e28/rutas-cli-b1 al remoto",
-      "status": "cancelled",
-      "note": "BLOCKED: workspace_git push de refs/heads/e2e28/rutas-cli-b1 falla siempre con {\"code\":\"repo_push_failed\",\"reason\":\"download_refused:file_not_found\",\"blocked\":true} (probado ref solo, ref+remote, ref+repo_url, ref+remote+repo_url, ref+branch+remote, cwd+ref). El commit 7e4fef78e queda solo en local."
+      "status": "completed",
+      "note": "Push OK en el reintento: refs/heads/e2e28/rutas-cli-b1 @ 893ea79d8961b7c1a0185c95c503b3a7d9cae147; repo_inspect confirma la rama en origin con ese SHA."
     }
   ],
   "created_at": "2026-12-03T01:30:57.817732Z",
-  "updated_at": "2026-12-03T01:34:08.479834Z",
+  "updated_at": "2026-12-03T02:09:49.886563Z",
   "updated_by": "deepagent"
 }
