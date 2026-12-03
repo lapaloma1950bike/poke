@@ -88,6 +88,32 @@ imgage does not fit into 48x76 pixel, PokerTH will scale it
 automatically. But this picture scaling might cause speed issues for 
 example when drawing animations. 
 
+Generating the QML card SVGs from the PNG cards
+-----------------------------------------------
+The script generate_cards.py in the top level source directory builds the
+SVG card files 0.svg to 51.svg used by the QML client out of the PNG card
+files 0.png to 51.png. Run it from the repository root:
+
+  python3 generate_cards.py
+
+Both directories, as well as a test run, can be chosen on the command line:
+
+  --png-dir DIR     directory with the source PNGs
+                    (default: data/gfx/cards/default_800x480)
+  --output-dir DIR  directory the SVGs are written to
+                    (default: src/gui/qt6-qml/resources/cards)
+  --dry-run         do not write anything, just list the SVG files that
+                    would be generated
+
+Example: build your deck from your own PNGs into a separate directory
+without touching the shipped files first:
+
+  python3 generate_cards.py --png-dir mycards_png --output-dir /tmp/mycards
+  python3 generate_cards.py --dry-run --png-dir mycards_png
+
+The defaults are the paths used before these options existed, so calling
+the script without arguments still does exactly what it always did.
+
 
 2.2 Testing your deck
 --------------------------------

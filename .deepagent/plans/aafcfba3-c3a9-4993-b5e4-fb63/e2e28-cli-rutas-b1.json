@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "plan_id": "e2e28-cli-rutas-b1",
+  "revision": 2,
+  "title": "CLI args for generate_cards.py (--png-dir/--output-dir/--dry-run)",
+  "tasks": [
+    {
+      "id": "branch",
+      "title": "Create branch e2e28/cli-rutas-b1 from default branch bbcbot-qt6",
+      "status": "completed",
+      "phase": "branch",
+      "note": "workspace_git branch base=bbcbot-qt6 -> e2e28/cli-rutas-b1 @3f5783a"
+    },
+    {
+      "id": "impl",
+      "title": "Add argparse (--png-dir, --output-dir, --dry-run) to generate_cards.py keeping current defaults",
+      "status": "completed",
+      "phase": "impl",
+      "note": "argparse build_parser()+card_files()+main(argv); defaults unchanged; byte-identical SVGs vs HEAD script"
+    },
+    {
+      "id": "tests",
+      "title": "Add unittest test_generate_cards.py (defaults, alternative paths, dry-run writes nothing)",
+      "status": "completed",
+      "phase": "tests",
+      "note": "python3 -m unittest test_generate_cards: 10 passed"
+    },
+    {
+      "id": "docs",
+      "title": "Document the new arguments in docs/gui_styling_howto.txt",
+      "status": "completed",
+      "phase": "docs",
+      "note": "docs/gui_styling_howto.txt section 2.1: new args documented"
+    },
+    {
+      "id": "verify",
+      "title": "Run python -m unittest and manual checks, commit and push",
+      "status": "in_progress",
+      "phase": "verify"
+    }
+  ],
+  "created_at": "2026-12-03T04:58:21.204940Z",
+  "updated_at": "2026-12-03T05:00:11.406695Z",
+  "updated_by": "deepagent"
+}
