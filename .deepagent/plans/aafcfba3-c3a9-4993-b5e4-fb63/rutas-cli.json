@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "plan_id": "rutas-cli",
-  "revision": 2,
+  "revision": 3,
   "title": "CLI args --png-dir/--output-dir/--dry-run en generate_cards.py",
   "tasks": [
     {
@@ -20,11 +20,18 @@
     },
     {
       "id": "verificar-commit",
-      "title": "Verificar salida idéntica a la original + dry-run sin escrituras, commit y push de e2e28/rutas-cli-b1",
-      "status": "in_progress"
+      "title": "Verificar salida idéntica a la original + dry-run sin escrituras y commit",
+      "status": "completed",
+      "note": "diff -r vacio contra la salida del script de HEAD (52 SVGs, md5 igual); --dry-run no crea el directorio de salida; commit 7e4fef78e en e2e28/rutas-cli-b1."
+    },
+    {
+      "id": "push-rama",
+      "title": "Push de e2e28/rutas-cli-b1 al remoto",
+      "status": "cancelled",
+      "note": "BLOCKED: workspace_git push de refs/heads/e2e28/rutas-cli-b1 falla siempre con {\"code\":\"repo_push_failed\",\"reason\":\"download_refused:file_not_found\",\"blocked\":true} (probado ref solo, ref+remote, ref+repo_url, ref+remote+repo_url, ref+branch+remote, cwd+ref). El commit 7e4fef78e queda solo en local."
     }
   ],
   "created_at": "2026-12-03T01:30:57.817732Z",
-  "updated_at": "2026-12-03T01:32:21.519907Z",
+  "updated_at": "2026-12-03T01:34:08.479834Z",
   "updated_by": "deepagent"
 }
