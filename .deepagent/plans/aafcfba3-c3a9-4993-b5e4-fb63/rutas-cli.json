@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "plan_id": "rutas-cli",
+  "revision": 2,
+  "title": "CLI args --png-dir/--output-dir/--dry-run en generate_cards.py",
+  "tasks": [
+    {
+      "id": "implement-cli",
+      "title": "Añadir --png-dir, --output-dir y --dry-run a generate_cards.py con argparse (defaults = rutas hardcodeadas)",
+      "status": "completed",
+      "note": "verify call_lkt2f17q (passed): --dry-run exit 0 con 52 lineas+resumen; --help exit 0 con los 3 args y sus defaults; py_compile OK. Sin argumentos: 52 SVGs byte-identicos al script de HEAD (diff -r vacio). Reutilice el entorno del sistema; sin instalacion.",
+      "verify": "call_lkt2f17q",
+      "verified": true
+    },
+    {
+      "id": "docs-nota",
+      "title": "Nota de documentación de los tres argumentos y sus defaults en README.md",
+      "status": "completed",
+      "note": "README.md nuevo (no existia README ni doc previa del script): tabla con los 3 argumentos y sus defaults exactos."
+    },
+    {
+      "id": "verificar-commit",
+      "title": "Verificar salida idéntica a la original + dry-run sin escrituras, commit y push de e2e28/rutas-cli-b1",
+      "status": "in_progress"
+    }
+  ],
+  "created_at": "2026-12-03T01:30:57.817732Z",
+  "updated_at": "2026-12-03T01:32:21.519907Z",
+  "updated_by": "deepagent"
+}

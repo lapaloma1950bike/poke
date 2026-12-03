@@ -7,7 +7,7 @@ Strategy: trace every ink pixel from the source PNG as a coloured SVG rect.
 This gives an exact 1:1 match to the original bitmap design.
 """
 
-import os, zlib, struct
+import argparse, os, zlib, struct
 
 PNG_DIR    = "data/gfx/cards/default_800x480"
 OUTPUT_DIR = "src/gui/qt6-qml/resources/cards"
@@ -55,7 +55,7 @@ def _read_png(path):
     return rows, w, h
 
 
-def card_to_svg_rects(card_idx, target_color):
+def card_to_svg_rects(card_idx, target_color, png_dir=PNG_DIR):
     """
     Read the PNG for card_idx, extract ink pixels, and return a list of
     SVG <rect> strings using target_color.
@@ -64,7 +64,7 @@ def card_to_svg_rects(card_idx, target_color):
       • red cards  (idx < 26): ink_alpha = 1 − g/240   (green ≈0 for red ink)
       • black cards (idx ≥ 26): ink_alpha = 1 − r/240   (all channels ≈0 for black ink)
     """
-    rows, w, h = _read_png(f"{PNG_DIR}/{card_idx}.png")
+    rows, w, h = _read_png(os.path.join(png_dir, f"{card_idx}.png"))
     is_red = (card_idx < 26)
     BG = 240.0
     rects = []
@@ -119,25 +119,57 @@ SUITS = [
 RANKS = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"]
 
 
-def generate_svg(card_idx, color):
+def generate_svg(card_idx, color, png_dir=PNG_DIR):
     lines = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 190">',
              '  <rect fill="#F0F0F0" x="0" y="0" width="120" height="190" rx="6"/>']
-    lines += card_to_svg_rects(card_idx, color)
+    lines += card_to_svg_rects(card_idx, color, png_dir)
     lines.append('</svg>')
     return "\n".join(lines)
 
 
-def main():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+def build_parser():
+    p = argparse.ArgumentParser(
+        description="Generate the 52 card SVGs (viewBox 120×190) by tracing "
+                    "the ink pixels of the default_800x480 PNG cards.")
+    p.add_argument("--png-dir", default=PNG_DIR,
+                   help="directory holding the source PNGs named <card_idx>.png "
+                        f"(default: {PNG_DIR})")
+    p.add_argument("--output-dir", default=OUTPUT_DIR,
+                   help="directory the generated SVGs are written to "
+                        f"(default: {OUTPUT_DIR})")
+    p.add_argument("--dry-run", action="store_true",
+                   help="do not write anything, only list the SVGs that would "
+                        "be generated")
+    return p
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    png_dir    = args.png_dir
+    output_dir = args.output_dir
+
+    if args.dry_run:
+        for suit_idx, (suit_name, color) in enumerate(SUITS):
+            for rank_idx, rank in enumerate(RANKS):
+                card_idx = suit_idx * 13 + rank_idx
+                src = os.path.join(png_dir, f"{card_idx}.png")
+                out = os.path.join(output_dir, f"{card_idx}.svg")
+                print(f"[dry-run] would generate {out}  (from {src})")
+        print(f"[dry-run] 52 card SVGs would be generated → {output_dir}/ "
+              f"(PNG source: {png_dir}/)")
+        return 0
+
+    os.makedirs(output_dir, exist_ok=True)
     for suit_idx, (suit_name, color) in enumerate(SUITS):
         for rank_idx, rank in enumerate(RANKS):
             card_idx = suit_idx * 13 + rank_idx
-            svg = generate_svg(card_idx, color)
-            out = os.path.join(OUTPUT_DIR, f"{card_idx}.svg")
+            svg = generate_svg(card_idx, color, png_dir)
+            out = os.path.join(output_dir, f"{card_idx}.svg")
             with open(out, 'w') as f:
                 f.write(svg)
-    print(f"Generated 52 card SVGs → {OUTPUT_DIR}/")
+    print(f"Generated 52 card SVGs → {output_dir}/")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
